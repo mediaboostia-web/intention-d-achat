@@ -161,3 +161,14 @@ describe('ArticleView (« Discret »)', () => {
     expect(out).toMatch(/<dialog(?![^>]*\bopen\b)/);
   });
 });
+
+describe('blog.css', () => {
+  it('starts a blog page below the fixed site bar, like /forfaits', async () => {
+    const { readFileSync } = await import('node:fs');
+    const path = await import('node:path');
+    const css = readFileSync(path.resolve(__dirname, 'blog.css'), 'utf8');
+    const rule = css.match(/\.blog-page\s*\{[^}]*\}/)?.[0] ?? '';
+    // The bar is fixed 16–22px from the top and about 64px tall (landing.css).
+    expect(rule).toMatch(/padding-top:\s*clamp\(120px,\s*12vw,\s*160px\)/);
+  });
+});

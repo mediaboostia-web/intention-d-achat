@@ -4,7 +4,9 @@
 .blog-page {
   background: var(--color-bg);
   color: var(--color-ink);
-  padding-block: 32px 64px;
+  /* Below the fixed site bar (landing.css .lp-nav), like /forfaits. */
+  padding-top: clamp(120px, 12vw, 160px);
+  padding-bottom: 64px;
 }
 
 .blog-wrap {
